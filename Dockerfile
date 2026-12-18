@@ -51,4 +51,5 @@ RUN git --version \
     && python -m pip --version \
     && opencode --version
 
-CMD ["opencode"]
+ENTRYPOINT ["opencode"]
+CMD []
