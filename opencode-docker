@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Nur ein TTY anfordern, wenn wirklich eins vorhanden ist (wichtig fuer CI)
+tty_flags=(-i)
+if [ -t 0 ] && [ -t 1 ]; then
+  tty_flags+=(-t)
+fi
+
+exec docker run "${tty_flags[@]}" --rm \
+  -v "$HOME/.config/opencode:/root/.config/opencode" \
+  -v "$(pwd):/workspace" \
+  opencode-docker:latest "$@"
