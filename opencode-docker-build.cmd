@@ -1,0 +1,1 @@
+docker build --pull -t opencode-docker:latest .
