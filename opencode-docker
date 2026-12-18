@@ -10,4 +10,5 @@ fi
 exec docker run "${tty_flags[@]}" --rm \
   -v "$HOME/.config/opencode:/root/.config/opencode" \
   -v "$(pwd):/workspace" \
+  -p 4096:4096 \
   opencode-docker:latest "$@"
